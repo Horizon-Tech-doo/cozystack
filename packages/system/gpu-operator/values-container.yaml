@@ -1,0 +1,38 @@
+# Container variant: GPU workloads run in regular pods on hosts that
+# already have the NVIDIA driver and nvidia-container-toolkit installed
+# (typical Ubuntu/Debian shape: apt-installed driver + apt-installed
+# nvidia-container-toolkit). The third architectural mode that upstream
+# NVIDIA gpu-operator supports — sandboxWorkloads disabled,
+# devicePlugin enabled — surfaced here as a Cozystack variant.
+gpu-operator:
+  sandboxWorkloads:
+    # Default upstream workload on a node without the per-node
+    # 'nvidia.com/gpu.workload.config' label is 'container' when
+    # sandboxWorkloads is off — which is exactly what this variant
+    # wants. No defaultWorkload override needed; the counterpart
+    # overrides in values-passthrough.yaml / values-vgpu.yaml exist
+    # only because those variants flip sandboxWorkloads to true.
+    enabled: false
+  driver:
+    # Host already runs the NVIDIA driver (apt-installed). The
+    # operator's driver DaemonSet would attempt to load its own
+    # kernel module and clash with the host one.
+    enabled: false
+  devicePlugin:
+    # Publish nvidia.com/gpu to the kubelet so pods can request GPUs.
+    enabled: true
+  vfioManager:
+    # Defensive: vfioManager unbinds the host driver to bind vfio-pci.
+    # With the host driver present and devicePlugin enabled, vfio
+    # binding must not happen. Upstream defaults this to off when
+    # sandboxWorkloads is disabled, but the explicit pin protects
+    # against an upstream default flip.
+    enabled: false
+  toolkit:
+    # Host already has nvidia-container-toolkit installed (the typical
+    # apt-installed shape). Running the operator's toolkit DaemonSet
+    # would overwrite /etc/containerd/config.toml and the CDI hooks
+    # already wired by the host package, breaking the host install.
+    # NVIDIA's documentation recommends disabling this when the
+    # toolkit is preinstalled on the node.
+    enabled: false
