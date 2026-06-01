@@ -1,4 +1,4 @@
 portSecurity: true
 routes: ""
-image: ghcr.io/cozystack/cozystack/kubeovn-plunger:v1.1.6@sha256:5dfd61d60e915ea92157fb84dc861c811b02775b9bbd4343e1093d866f2bf83b
+image: ghcr.io/cozystack/cozystack/kubeovn-plunger:v1.1.7@sha256:363af7a3036c8d410d8f9ea8121bddcdc6fa464af3587eadcdc3d7c93cca6b2b
 ovnCentralName: ovn-central

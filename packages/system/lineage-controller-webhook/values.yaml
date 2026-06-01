@@ -1,5 +1,5 @@
 lineageControllerWebhook:
-  image: ghcr.io/cozystack/cozystack/lineage-controller-webhook:v1.1.6@sha256:392ff9f36e01a92cfe7c9686b7b31707a291caa9723889093676b43daca90a65
+  image: ghcr.io/cozystack/cozystack/lineage-controller-webhook:v1.1.7@sha256:e8a595e6cfeec73100005432e417b7a4777c4b036acbe552df38ab7976f36c84
   debug: false
   localK8sAPIEndpoint:
     enabled: true
